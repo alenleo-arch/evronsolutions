@@ -6,6 +6,7 @@ import {
   Target,
   Share2,
   Search,
+  ShoppingBag,
   CheckCircle2,
   Sparkles,
   Star,
@@ -77,11 +78,16 @@ const NAV_LINKS = [
 
 export const PROJECT_COUNT = 6;
 
-const SERVICES = [
+export const SERVICES = [
   {
     icon: Globe,
     title: "Website Building",
     desc: "Fast, modern, mobile-first websites built to turn visitors into customers.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "E-commerce Website",
+    desc: "Online stores with product pages, curated collections, size options and clear paths to order.",
   },
   {
     icon: Megaphone,
@@ -205,7 +211,24 @@ const TEAM = [
   },
 ];
 
-const PROJECTS = [
+type Project = {
+  name: string;
+  url: string;
+  logo: string;
+  tags: string[];
+  result: string;
+  featured?: boolean;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    name: "Zone My Fashion",
+    url: "https://zonemyfashion.in",
+    logo: "/images/zone-my-fashion-logo.jpg",
+    tags: ["E-commerce Website"],
+    result: "A fashion storefront featuring curated collections, product pages, size selection and WhatsApp ordering.",
+    featured: true,
+  },
   { name: "People’s 32 Dental", url: "https://www.peoples32dental.in", logo: PEOPLES32_IMAGE, tags: ["Clinic Website", "Digital Presence"], result: "A dedicated clinic website that makes services and contact details easy to find." },
   { name: "Mac Dentals", url: "https://www.macdentals.in", logo: MAC_DENTALS_IMAGE, tags: ["Clinic Website", "Digital Presence"], result: "A clean online home for the clinic, built to help patients explore and get in touch." },
   { name: "Swarna Dental — The Golden Crown", url: "https://www.swarnadental-thegoldencrown.in", logo: SWARNA_DENTAL_IMAGE, tags: ["Clinic Website", "Digital Presence"], result: "A polished dental website that presents the clinic and its services online." },
@@ -366,7 +389,7 @@ function Hero() {
           {[
             { value: `${PROJECT_COUNT}`, label: "Projects Delivered" },
             { value: "100%", label: "Satisfaction Rate" },
-            { value: "7", label: "Digital Services" },
+            { value: "8", label: "Digital Services" },
           ].map((stat) => (
             <div key={stat.label} className="glass glass-hover rounded-3xl p-6">
               <div className="font-display text-4xl text-gradient">{stat.value}</div>
@@ -375,9 +398,9 @@ function Hero() {
           ))}
         </div>
 
-        <div className="mx-auto mt-16 max-w-5xl" aria-label="Featured clinic websites">
+        <div className="mx-auto mt-16 max-w-5xl" aria-label="Featured client websites and stores">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Clinic websites we've built
+            Recent websites and stores we've built
           </p>
           <div className="clinic-marquee glass rounded-2xl py-3">
             <div className="clinic-marquee__track">
@@ -671,33 +694,51 @@ function Work() {
         <SectionHeading
           kicker="Results We've Delivered"
           title="6 Projects Delivered"
-          subtitle="Explore our live clinic websites and the digital work behind them."
+          subtitle="Explore our live clinic websites and our latest e-commerce launch."
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project) => (
-            <div key={project.name} className="glass glass-hover rounded-3xl p-6">
-              <a href={project.url} target="_blank" rel="noreferrer" className="mb-5 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-secondary p-4" aria-label={`Open ${project.name} website`}>
-                <img src={project.logo} alt={`${project.name} logo`} className="max-h-full max-w-full object-contain" />
-              </a>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-orchid"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            <div
+              key={project.name}
+              className={`glass glass-hover rounded-3xl p-6 ${project.featured ? "border-accent/60 bg-accent/5 sm:col-span-2 lg:col-span-3" : ""}`}
+            >
+              <div className={project.featured ? "grid gap-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-center" : ""}>
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`mb-5 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-secondary p-4 ${project.featured ? "md:mb-0 md:h-56" : ""}`}
+                  aria-label={`Open ${project.name} website`}
+                >
+                  <img src={project.logo} alt={`${project.name} logo`} className="max-h-full max-w-full object-contain" />
+                </a>
+                <div>
+                  <div className="flex flex-wrap gap-2">
+                    {project.featured ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
+                        <Star className="h-3.5 w-3.5" /> Latest Project
+                      </span>
+                    ) : null}
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-orchid"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <h3 className="mt-3 font-display text-xl">{project.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.result}</p>
+                  <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-orchid" />
+                    Live website · opens in a new tab
+                  </p>
+                  <a href={project.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-transform hover:scale-[1.03]">
+                    Visit live website <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
               </div>
-              <h3 className="mt-3 font-display text-xl">{project.name}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.result}</p>
-              <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground">
-                <CheckCircle2 className="h-3.5 w-3.5 text-orchid" />
-                Live website · opens in a new tab
-              </p>
-              <a href={project.url} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-accent-foreground transition-transform hover:scale-[1.03]">
-                Visit live website <ArrowRight className="h-4 w-4" />
-              </a>
             </div>
           ))}
         </div>
