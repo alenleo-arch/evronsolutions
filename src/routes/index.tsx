@@ -29,6 +29,7 @@ const LOGO_IMAGE = "/images/evron-logo.png";
 const ALEN_IMAGE = "/images/team-alen.png";
 const ABHINAV_IMAGE = "/images/team-abhinav.png";
 const SARVESH_IMAGE = "/images/team-sarvesh.png";
+const KISHORE_IMAGE = "/images/team-kishore.png";
 const PEOPLES32_IMAGE = "/images/peoples32-dental.jpg";
 const MAC_DENTALS_IMAGE = "/images/mac-dentals.png";
 const SWARNA_DENTAL_IMAGE = "/images/swarna-dental.png";
@@ -173,7 +174,7 @@ const PROCESS = [
   },
 ];
 
-const TEAM = [
+export const TEAM = [
   {
     photo: ALEN_IMAGE,
     name: "Alen Mon Saji",
@@ -208,6 +209,17 @@ const TEAM = [
       { label: "Instagram", href: "https://www.instagram.com/sarvesh_3408?psln=bHVhcTQyd2k1cWU0" },
     ],
     clientNote: "Draft review: “Sarvesh kept the technical work organized and communicated progress in a clear, helpful way.”",
+  },
+  {
+    photo: KISHORE_IMAGE,
+    name: "Kishore Venkat",
+    role: "Frontend Developer & Network Analyst",
+    bio: "Brings together frontend development, network analysis and visual editing to support thoughtful, reliable digital work.",
+    skills: ["Frontend Developer", "Network Analyst", "Videography", "Editing", "Database Management"],
+    links: [
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/kishorevenkat987?utm_source=share_via&utm_content=profile&utm_medium=member_ios" },
+      { label: "Instagram", href: "https://www.instagram.com/k1shr_?dmpr=MW0zaTM1N3hzeTU1NA==" },
+    ],
   },
 ];
 
@@ -638,7 +650,7 @@ function Team() {
         <SectionHeading
           kicker="Meet Our Team"
           title="The People Behind Evron"
-          subtitle="We are three students building practical digital solutions for growing businesses."
+          subtitle="Our four-member team combines development, creative and marketing skills to build practical digital solutions for growing businesses."
         />
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {TEAM.map((member) => (
